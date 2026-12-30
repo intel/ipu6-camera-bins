@@ -1,6 +1,6 @@
 # ipu6-camera-bins
 
-This repository supports MIPI cameras through the IPU6 on Intel Tiger Lake, Alder Lake, Raptor Lake and Meteor Lake platforms.
+This repository supports MIPI cameras through the IPU6 on Intel Alder Lake, Alder Lake-N, Amston Lake, Raptor Lake and Meteor Lake platforms.
 There are 4 repositories that provide the complete setup:
 
 - https://github.com/intel/ipu6-drivers - kernel drivers for the IPU and sensors
@@ -14,18 +14,23 @@ There are 4 repositories that provide the complete setup:
 - Headerfiles for those libraries
 
 ## Deployment
-ipu6-camera-bins should be copied to build server and target
-```
+
+`ipu6-camera-bins` should be copied to the build server and target:
+
+For Ubuntu 24 builds, use the alternate libraries in `lib/lib_ubuntu24/` instead of the default library set in `lib/`.
+
+```bash
 # Runtime files
 mkdir -p /lib/firmware/intel/ipu
-cp -r ipu6-camera-bins/lib/firmware/intel/ipu/*.bin /lib/firmware/intel/ipu
-# For developers using engineer samples, try use unsigned FW if authenticate fail:
-# cp -r ipu6-camera-bins/lib/firmware/intel/ipu/unsigned/*.bin /lib/firmware/intel/ipu
-for lib in ipu6-camera-bins/lib/lib*.so.*; do \
-  lib=${lib##*/}; \
-  ln -s $lib ipu6-camera-bins/lib/${lib%.*}; \
-done
-cp -P ipu6-camera-bins/lib/lib* /usr/lib/
+cp -r ipu6-camera-bins/lib/firmware/intel/ipu/*.bin /lib/firmware/intel/ipu/
+
+# For developers using engineering samples, use unsigned FW if authentication fails:
+# cp -r ipu6-camera-bins/lib/firmware/intel/ipu/unsigned/*.bin /lib/firmware/intel/ipu/
+
+cp -P ipu6-camera-bins/lib/lib*.so* ipu6-camera-bins/lib/lib*.a /usr/lib/
+# For Ubuntu 24, use this instead of the command above:
+# cp -P ipu6-camera-bins/lib/lib_ubuntu24/lib*.so* ipu6-camera-bins/lib/lib_ubuntu24/lib*.a /usr/lib/
+
 # Development files
 mkdir -p /usr/include /usr/lib/pkgconfig
 cp -r ipu6-camera-bins/include/* /usr/include/
